@@ -1,0 +1,8 @@
+node_modules
+.next
+.npm-cache
+.cache
+package-lock.json
+apps/api/.env
+apps/web/next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,974 @@
+{
+  "version": "1",
+  "workspaceId": "8ab6a850edabca92",
+  "workspaceName": "health-hub",
+  "enabled": true,
+  "updatedAt": "2027-01-01T19:22:14.163Z",
+  "detectedStack": {
+    "languages": [
+      "JavaScript/TypeScript"
+    ],
+    "frameworks": [],
+    "packageManager": "npm",
+    "uiLibraries": [],
+    "orm": [],
+    "authLibraries": [],
+    "validationLibraries": [],
+    "paymentLibraries": [],
+    "testTools": [],
+    "scripts": {
+      "setup": "node scripts/setup.cjs",
+      "dev": "concurrently -k -n api,web -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
+      "dev:api": "npm run dev --workspace=@health-hub/api",
+      "dev:web": "npm run dev --workspace=@health-hub/web",
+      "start": "npm start --workspace=@health-hub/api",
+      "start:web": "npm start --workspace=@health-hub/web",
+      "build": "npm run build --workspace=@health-hub/web",
+      "typecheck": "npm run typecheck --workspace=@health-hub/web",
+      "test": "npm test --workspaces --if-present",
+      "check": "npm run typecheck && npm test && npm run build",
+      "test:integration": "node scripts/integration.cjs",
+      "format": "prettier --write apps scripts package.json README.md"
+    },
+    "importantDirs": [],
+    "sensitiveFiles": [
+      "apps/api/.env",
+      "apps/api/.env.example",
+      "apps/api/middlewares/auth.js",
+      "apps/api/routes/auth.routes.js",
+      "apps/api/services/auth.service.js",
+      "apps/api/test/auth.test.js",
+      "apps/web/.env.example",
+      "apps/web/src/app/login/page.tsx",
+      "apps/web/src/features/auth/AuthPage.tsx",
+      "apps/web/src/features/auth/AuthProvider.tsx",
+      "apps/web/src/features/auth/hooks.ts",
+      "apps/web/src/features/auth/services.ts",
+      "apps/web/src/features/auth/types.ts",
+      "apps/web/src/features/dashboard/DashboardPage.tsx",
+      "apps/web/src/shared/lib/session.ts",
+      "apps/web/src/test/auth.test.tsx"
+    ]
+  },
+  "sections": {
+    "stack": [
+      {
+        "id": "7bc060c6d84163d5",
+        "text": "Project name: health-hub",
+        "kind": "fact",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "5b46ca042bc416fb",
+        "text": "Framework detected: Express.",
+        "kind": "fact",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T08:35:55.306Z"
+      }
+    ],
+    "packageManager": [],
+    "architectureRules": [],
+    "codingConventions": [],
+    "sensitiveFiles": [
+      {
+        "id": "d4ec0a18c134e916",
+        "text": "Auth code: middlewares/auth.js",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "middlewares/auth.js"
+        },
+        "lastVerifiedAt": "2027-01-01T08:35:55.306Z"
+      },
+      {
+        "id": "75ab18e32546e50f",
+        "text": "Auth code: routes/auth.routes.js",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "routes/auth.routes.js"
+        },
+        "lastVerifiedAt": "2027-01-01T08:35:55.306Z"
+      },
+      {
+        "id": "ef0aba233c75ed72",
+        "text": "Auth code: services/auth.service.js",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "services/auth.service.js"
+        },
+        "lastVerifiedAt": "2027-01-01T08:35:55.306Z"
+      },
+      {
+        "id": "a55e2d85a926e2c7",
+        "text": "Auth code: apps/api/middlewares/auth.js",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/middlewares/auth.js"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "5fc7cdfb6bc5f06a",
+        "text": "Auth code: apps/api/routes/auth.routes.js",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/routes/auth.routes.js"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "840b305bf60ace2e",
+        "text": "Auth code: apps/api/services/auth.service.js",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/services/auth.service.js"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "365b19c2dd0cf267",
+        "text": "Environment file: apps/api/.env.example",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/.env.example"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "d10e2c92dc7781f5",
+        "text": "Environment file: apps/web/.env.example",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/.env.example"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "6c84fc0346a6b6f2",
+        "text": "Auth code: apps/web/src/features/auth/AuthPage.tsx",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/features/auth/AuthPage.tsx"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "29ac444532248682",
+        "text": "Auth code: apps/web/src/features/auth/AuthProvider.tsx",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/features/auth/AuthProvider.tsx"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "d6a8005450da16a7",
+        "text": "Auth code: apps/web/src/features/auth/hooks.ts",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/features/auth/hooks.ts"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "9512f0e14a8d16c7",
+        "text": "Auth code: apps/web/src/features/auth/services.ts",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/features/auth/services.ts"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "9338e28bac3ba2c2",
+        "text": "Auth code: apps/web/src/features/auth/types.ts",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/features/auth/types.ts"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "c32e0b46ce7d7617",
+        "text": "Dashboard area: apps/web/src/features/dashboard/DashboardPage.tsx",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/features/dashboard/DashboardPage.tsx"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "588d41a0df97f2ef",
+        "text": "Session handling: apps/web/src/shared/lib/session.ts",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/shared/lib/session.ts"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "a3b3c984da29133a",
+        "text": "Login flow: apps/web/src/app/login/page.tsx",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/app/login/page.tsx"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "a4bc915294e912ef",
+        "text": "Auth code: apps/api/test/auth.test.js",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/test/auth.test.js"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "3588b778edc07781",
+        "text": "Auth code: apps/web/src/test/auth.test.tsx",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/src/test/auth.test.tsx"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "f9492913219edbc3",
+        "text": "Environment file: .env.example",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": ".env.example"
+        },
+        "lastVerifiedAt": "2027-01-01T09:00:56.312Z"
+      },
+      {
+        "id": "8b772d92637261a7",
+        "text": "Environment file: apps/api/.env",
+        "kind": "risk",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/.env"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      }
+    ],
+    "forbiddenActions": [
+      {
+        "id": "4178042669a1e3c7",
+        "text": "Never log or commit values for env names: JWT_SECRET.",
+        "kind": "constraint",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "lastVerifiedAt": "2027-01-01T08:44:52.039Z"
+      },
+      {
+        "id": "8c944edb41466b4e",
+        "text": "Never log or commit values for env names: JWT_SECRET, TOKEN_KEY.",
+        "kind": "constraint",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      }
+    ],
+    "allowedCommands": [
+      {
+        "id": "dbf636e6babdbe9b",
+        "text": "npm run dev -> nodemon server.js",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T08:35:55.306Z"
+      },
+      {
+        "id": "47ede055ff799eb9",
+        "text": "npm run start -> node server.js",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T08:35:55.306Z"
+      },
+      {
+        "id": "4871ea9dbd66b006",
+        "text": "npm run dev (in apps/api) -> nodemon server.js",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/package.json"
+        },
+        "appliesTo": [
+          "apps/api"
+        ],
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "c2e27d98e22b3ec5",
+        "text": "npm run start (in apps/api) -> node server.js",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/package.json"
+        },
+        "appliesTo": [
+          "apps/api"
+        ],
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "9977aaad970b785b",
+        "text": "npm run dev -> concurrently -k -n api,web -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "5ede315c0d2681c7",
+        "text": "npm run dev:api -> npm run dev --workspace=@health-hub/api",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "f66645c87f4a48c8",
+        "text": "npm run dev:web -> npm run dev --workspace=@health-hub/web",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "985360f9556d0b10",
+        "text": "npm run start -> npm start --workspace=@health-hub/api",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "250d4e1253126fd9",
+        "text": "npm run build -> npm run build --workspace=@health-hub/web",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "9e64ff9fe807cad1",
+        "text": "npm run typecheck -> npm run typecheck --workspace=@health-hub/web",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "bd9e460cee972d1a",
+        "text": "npm run test -> npm test --workspaces --if-present",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "9e68105be52c3dac",
+        "text": "npm run check -> npm run typecheck && npm test && npm run build",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "4c0d61b8e0b015c3",
+        "text": "npm run test (in apps/api) -> node --test",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/api/package.json"
+        },
+        "appliesTo": [
+          "apps/api"
+        ],
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "ec91c63e08e88a11",
+        "text": "npm run dev (in apps/web) -> vite --host 127.0.0.1",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/package.json"
+        },
+        "appliesTo": [
+          "apps/web"
+        ],
+        "lastVerifiedAt": "2027-01-01T08:44:52.039Z"
+      },
+      {
+        "id": "0e5d8899b90e38f1",
+        "text": "npm run build (in apps/web) -> tsc -b && vite build",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/package.json"
+        },
+        "appliesTo": [
+          "apps/web"
+        ],
+        "lastVerifiedAt": "2027-01-01T08:44:52.039Z"
+      },
+      {
+        "id": "f7aaf841eb65179d",
+        "text": "npm run typecheck (in apps/web) -> tsc --noEmit",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/package.json"
+        },
+        "appliesTo": [
+          "apps/web"
+        ],
+        "lastVerifiedAt": "2027-01-01T09:03:26.985Z"
+      },
+      {
+        "id": "b7233c1a65eb34f3",
+        "text": "npm run test (in apps/web) -> vitest run",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/package.json"
+        },
+        "appliesTo": [
+          "apps/web"
+        ],
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "d339dff88e4f048e",
+        "text": "npm run dev (in apps/web) -> next dev --hostname 127.0.0.1 --port 3000",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/package.json"
+        },
+        "appliesTo": [
+          "apps/web"
+        ],
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "d53d86e975668ea5",
+        "text": "npm run build (in apps/web) -> next build --webpack",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/package.json"
+        },
+        "appliesTo": [
+          "apps/web"
+        ],
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "3c1e7c61e299b6a2",
+        "text": "npm run start (in apps/web) -> next start --hostname 127.0.0.1 --port 3000",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/package.json"
+        },
+        "appliesTo": [
+          "apps/web"
+        ],
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      },
+      {
+        "id": "bcd0a7cbd3edb842",
+        "text": "npm run start:web -> npm start --workspace=@health-hub/web",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "f63d03bc2df4aa9a",
+        "text": "npm run test:integration -> node scripts/integration.cjs",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "c53646f1c731ecfa",
+        "text": "npm run format -> prettier --write apps scripts package.json README.md",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "package.json"
+        },
+        "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+      },
+      {
+        "id": "1e18c73efdf8418f",
+        "text": "npm run typecheck (in apps/web) -> next typegen && tsc --noEmit",
+        "kind": "command",
+        "source": "repo_detected",
+        "confidence": "confirmed",
+        "scope": "workspace",
+        "evidence": {
+          "file": "apps/web/package.json"
+        },
+        "appliesTo": [
+          "apps/web"
+        ],
+        "lastVerifiedAt": "2027-01-01T19:22:14.163Z"
+      }
+    ],
+    "businessRules": [],
+    "integrationRules": [],
+    "testingExpectations": [],
+    "agentInstructions": [],
+    "openQuestions": []
+  },
+  "packages": [
+    {
+      "path": "apps/api",
+      "name": "@health-hub/api",
+      "detectedStack": {
+        "languages": [
+          "JavaScript/TypeScript"
+        ],
+        "frameworks": [
+          "Express"
+        ],
+        "uiLibraries": [],
+        "orm": [
+          "Mongoose"
+        ],
+        "authLibraries": [],
+        "validationLibraries": [],
+        "paymentLibraries": [],
+        "testTools": [],
+        "scripts": {
+          "dev": "nodemon server.js",
+          "start": "node server.js",
+          "test": "node --test"
+        },
+        "importantDirs": [],
+        "sensitiveFiles": []
+      },
+      "items": [
+        {
+          "id": "apps/api:fact:Project name: @health-hub/api",
+          "text": "Project name: @health-hub/api",
+          "kind": "fact",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/api/package.json"
+          },
+          "appliesTo": [
+            "apps/api"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/api:fact:Framework detected: Express.",
+          "text": "Framework detected: Express.",
+          "kind": "fact",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/api/package.json"
+          },
+          "appliesTo": [
+            "apps/api"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/api:command:npm run dev -> nodemon server.js",
+          "text": "npm run dev -> nodemon server.js",
+          "kind": "command",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/api/package.json"
+          },
+          "appliesTo": [
+            "apps/api"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/api:command:npm run start -> node server.js",
+          "text": "npm run start -> node server.js",
+          "kind": "command",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/api/package.json"
+          },
+          "appliesTo": [
+            "apps/api"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/api:command:npm run test -> node --test",
+          "text": "npm run test -> node --test",
+          "kind": "command",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/api/package.json"
+          },
+          "appliesTo": [
+            "apps/api"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        }
+      ]
+    },
+    {
+      "path": "apps/web",
+      "name": "@health-hub/web",
+      "detectedStack": {
+        "languages": [
+          "JavaScript/TypeScript"
+        ],
+        "frameworks": [
+          "Next.js",
+          "React"
+        ],
+        "uiLibraries": [
+          "Tailwind",
+          "lucide-react"
+        ],
+        "orm": [],
+        "authLibraries": [],
+        "validationLibraries": [],
+        "paymentLibraries": [],
+        "testTools": [
+          "Vitest",
+          "Testing Library"
+        ],
+        "scripts": {
+          "dev": "next dev --hostname 127.0.0.1 --port 3000",
+          "build": "next build --webpack",
+          "typecheck": "next typegen && tsc --noEmit",
+          "start": "next start --hostname 127.0.0.1 --port 3000",
+          "test": "vitest run"
+        },
+        "importantDirs": [
+          "src"
+        ],
+        "sensitiveFiles": []
+      },
+      "items": [
+        {
+          "id": "apps/web:fact:Project name: @health-hub/web",
+          "text": "Project name: @health-hub/web",
+          "kind": "fact",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/web:fact:Framework detected: Next.js.",
+          "text": "Framework detected: Next.js.",
+          "kind": "fact",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/web:fact:Framework detected: React.",
+          "text": "Framework detected: React.",
+          "kind": "fact",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/web:convention:Tests use Vitest, Testing Library.",
+          "text": "Tests use Vitest, Testing Library.",
+          "kind": "convention",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/web:command:npm run dev -> next dev --hostname 127.0",
+          "text": "npm run dev -> next dev --hostname 127.0.0.1 --port 3000",
+          "kind": "command",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/web:command:npm run build -> next build --webpack",
+          "text": "npm run build -> next build --webpack",
+          "kind": "command",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/web:command:npm run typecheck -> next typegen && tsc",
+          "text": "npm run typecheck -> next typegen && tsc --noEmit",
+          "kind": "command",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/web:command:npm run start -> next start --hostname 1",
+          "text": "npm run start -> next start --hostname 127.0.0.1 --port 3000",
+          "kind": "command",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        },
+        {
+          "id": "apps/web:command:npm run test -> vitest run",
+          "text": "npm run test -> vitest run",
+          "kind": "command",
+          "source": "repo_detected",
+          "confidence": "confirmed",
+          "scope": "package",
+          "evidence": {
+            "file": "apps/web/package.json"
+          },
+          "appliesTo": [
+            "apps/web"
+          ],
+          "lastVerifiedAt": "2027-01-01T19:22:14.162Z"
+        }
+      ]
+    },
+    {
+      "path": ".npm-cache/_npx/a32ea41af7f92ee9",
+      "name": ".npm-cache/_npx/a32ea41af7f92ee9",
+      "detectedStack": {
+        "languages": [
+          "JavaScript/TypeScript"
+        ],
+        "frameworks": [],
+        "packageManager": "npm",
+        "uiLibraries": [],
+        "orm": [],
+        "authLibraries": [],
+        "validationLibraries": [],
+        "paymentLibraries": [],
+        "testTools": [],
+        "scripts": {},
+        "importantDirs": [],
+        "sensitiveFiles": []
+      },
+      "items": []
+    }
+  ]
+}
